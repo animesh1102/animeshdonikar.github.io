@@ -153,6 +153,7 @@ a {
         linear-gradient(90deg, rgba(17, 17, 19, 0.05) 1px, transparent 1px) 0 0 / 64px 64px,
         linear-gradient(rgba(17, 17, 19, 0.04) 1px, transparent 1px) 0 0 / 64px 64px,
         radial-gradient(circle at 92% 12%, rgba(184, 135, 45, 0.14), transparent 32%),
+        radial-gradient(circle at 18% 84%, rgba(31, 122, 92, 0.1), transparent 28%),
         linear-gradient(135deg, #ffffff 0%, #f7f8fa 44%, #f1eee7 100%);
     overflow: hidden;
 }
@@ -289,7 +290,7 @@ h1 {
 }
 
 .portrait-stage::after {
-    content: "A320 / SYSTEMS / STRUCTURES";
+    content: "PROPULSION / PERFORMANCE / SYSTEMS";
     position: absolute;
     right: 0;
     bottom: 48px;
@@ -471,21 +472,18 @@ h1 {
     background: var(--paper-warm);
 }
 
-.project-feature {
+.project-showcase-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-    gap: 18px;
-}
-
-.project-stack {
-    display: grid;
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
 }
 
 .project-more-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
+    align-items: stretch;
     margin-top: 18px;
 }
 
@@ -502,12 +500,13 @@ h1 {
     isolation: isolate;
 }
 
-.project-card-large {
-    min-height: 680px;
+.project-card-equal,
+.project-card-compact {
+    min-height: 560px;
 }
 
-.project-card-compact {
-    min-height: 390px;
+.project-card-offset {
+    transform: translateY(26px);
 }
 
 .project-card img {
@@ -683,10 +682,7 @@ h1 {
     line-height: 0.95;
     letter-spacing: 0;
     text-wrap: balance;
-}
-
-.project-stack .project-text h3 {
-    font-size: clamp(28px, 3vw, 44px);
+    margin-top: 12px;
 }
 
 .project-text p {
@@ -695,6 +691,14 @@ h1 {
     color: rgba(255, 255, 255, 0.82);
     font-size: 15px;
     line-height: 1.65;
+}
+
+.project-card-meta {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .project-text > span {
@@ -715,6 +719,11 @@ h1 {
 ========================= */
 .additional-projects-section {
     background: #ffffff;
+}
+
+.projects-section .section-heading,
+.additional-projects-section .section-heading {
+    max-width: 880px;
 }
 
 .project-page .site-header {
@@ -1154,7 +1163,7 @@ h1 {
         max-width: 640px;
     }
 
-    .project-feature,
+    .project-showcase-grid,
     .project-more-grid,
     .project-hero,
     .project-section-block,
@@ -1162,8 +1171,9 @@ h1 {
         grid-template-columns: 1fr;
     }
 
-    .project-card-large {
-        min-height: 560px;
+    .project-card-equal,
+    .project-card-compact {
+        min-height: 500px;
     }
 
     .expertise-grid {
@@ -1219,8 +1229,13 @@ h1 {
     }
 
     .project-card,
-    .project-card-large {
+    .project-card-equal,
+    .project-card-compact {
         min-height: 420px;
+    }
+
+    .project-card-offset {
+        transform: none;
     }
 }
 
@@ -1256,8 +1271,7 @@ h1 {
         gap: 4px;
     }
 
-    .project-text h3,
-    .project-stack .project-text h3 {
+    .project-text h3 {
         font-size: 34px;
     }
 
