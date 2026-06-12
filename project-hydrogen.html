@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hydrogen-powered aircraft performance assessment by Animesh Donikar. Full mission model in GNU Octave for an A320neo-class aircraft on liquid hydrogen propulsion.">
+    <title>Hydrogen Aircraft Performance | Animesh Donikar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Animesh Donikar home">
+            <span class="brand-mark">AD</span>
+            <span>Animesh Donikar</span>
+        </a>
+        <nav class="nav-links" aria-label="Project navigation">
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#additional-projects">Additional</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <a class="header-action" href="index.html">Portfolio</a>
+    </header>
+
+    <main class="project-detail-main">
+        <section class="project-hero">
+            <div class="project-hero-copy">
+                <p class="eyebrow">Independent project | MSc Aerospace Vehicle Design | March 2026</p>
+                <h1>Hydrogen-Powered Aircraft Performance Assessment</h1>
+                <p class="project-summary">Preliminary aircraft and propulsion performance model for an A320neo-class single-aisle aircraft running on liquid hydrogen, built in GNU Octave. Covers all flight phases across a 3,300 km mission with 165 passengers, validated against CS-25 constraints.</p>
+                <div class="project-actions">
+                    <a class="button button-primary" href="#work">Read case study</a>
+                    <a class="button button-secondary" href="index.html#projects">Back to projects</a>
+                </div>
+            </div>
+            <aside class="project-fact-card" aria-label="Project facts">
+                <dl>
+                    <div><dt>Focus</dt><dd>LH2 propulsion, mission performance, payload-range, sensitivity</dd></div>
+                    <div><dt>Tool</dt><dd>GNU Octave (computational model)</dd></div>
+                    <div><dt>Baseline</dt><dd>A320neo with CFM LEAP-1A26 engines</dd></div>
+                    <div><dt>Mission</dt><dd>3,300 km, 165 passengers, 8% fuel reserve</dd></div>
+                    <div><dt>Regulation</dt><dd>CS-25 / FAR Part 25</dd></div>
+                </dl>
+            </aside>
+        </section>
+
+        <div class="project-content" id="work">
+
+            <section class="project-section-block">
+                <h2>Problem</h2>
+                <div class="section-copy">
+                    <p>Commercial aviation contributes approximately 2.5% of global CO₂ emissions, with EASA and ACARE targeting a 90% net CO₂ reduction per flight by 2050. Liquid hydrogen (LH2) offers a compelling zero-carbon propellant — its lower heating value of 120 MJ/kg is 2.78× that of Jet-A — but the 4.3-fold increase in volumetric storage and the cryogenic tank mass penalty create complex aircraft-level trade-offs.</p>
+                    <p>The question: what does substituting LH2 propulsion into an existing A320neo-class airframe actually do to take-off, climb, cruise, range, and payload capacity — and which propulsion parameter matters most?</p>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Approach</h2>
+                <div class="section-copy">
+                    <ul>
+                        <li>Built a full flight performance model in GNU Octave covering all standard flight phases.</li>
+                        <li>Scaled hydrogen TSFC from the kerosene baseline using the LHV ratio and a thermodynamic efficiency correction (η = 1.02), following Brewer (1991) and Verstraete (2013).</li>
+                        <li>Retained the A320neo airframe geometry and aerodynamics unchanged to isolate propulsive effects.</li>
+                        <li>Applied a cryogenic tank gravimetric efficiency of γ = 0.65, consistent with near-term tank technology.</li>
+                        <li>Constructed a three-segment payload-range envelope for both fuel types.</li>
+                        <li>Ran one-at-a-time (OAT) sensitivity sweeps on TSFC (±20%), thrust (±20%), and MTOW (±10%).</li>
+                        <li>Validated all results against CS-25 / FAR Part 25 regulatory constraints.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Engineering Work</h2>
+                <div class="project-grid">
+                    <article class="project-info-tile">
+                        <h3>Propulsion Scaling</h3>
+                        <p>TSFC_H2 derived from kerosene data via LHV ratio. Cruise TSFC drops from 15.5 to 5.47 μg/(N·s) — a 2.83× improvement in specific impulse across all flight phases.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>Take-Off & Climb</h3>
+                        <p>Balanced field length model per CS-25.113. Hydrogen TOW is 10.6% lower, giving T/W = 0.357 vs 0.318 — producing a 14.3% higher sea-level rate of climb and a 21.6% shorter BFL with no engine change.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>Mission Fuel Budget</h3>
+                        <p>Numerically integrated Breguet cruise equation across full mission. LH2 trip fuel: 3,591 kg vs 10,608 kg for Jet-A — a 66.1% reduction. Block time near-identical at ~4.1 hr vs ~4.2 hr.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>Payload-Range Analysis</h3>
+                        <p>Three-segment envelope construction. Hydrogen is never MTOW-limited. Max structural payload is 16.6% lower (18,087 kg vs 21,700 kg) due to the 3,613 kg cryogenic tank mass penalty.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>Storage Volume</h3>
+                        <p>LH2 at 71 kg/m³ requires 94.5 m³ of liquid volume vs 23.3 m³ for Jet-A. Including tank structure, total system volume is 145.4 m³ — a 6.2× increase that cannot fit in the existing wing.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>Sensitivity Analysis</h3>
+                        <p>TSFC dominates all other parameters: ±20% TSFC yields ±27% range. Equivalent thrust variation produces less than ±1% range change. MTOW variation is moderate at ±2–5%.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Key Results</h2>
+                <div class="project-grid">
+                    <article class="project-info-tile">
+                        <h3>66.1% less trip fuel</h3>
+                        <p>3,591 kg (LH2) versus 10,608 kg (Jet-A) for the 3,300 km design mission.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>14.3% better climb rate</h3>
+                        <p>5,600 ft/min versus 4,900 ft/min at sea level — same installed engines, lower take-off weight.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>21.6% shorter runway</h3>
+                        <p>Balanced field length of 1,630 m versus 2,080 m — improved airport accessibility.</p>
+                    </article>
+                    <article class="project-info-tile">
+                        <h3>Comparable ferry range</h3>
+                        <p>~3,850 nm for both fuel types. Superior Isp compensates for lower fuel mass fraction.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Visual Space</h2>
+                <div class="media-grid">
+                    <figure class="media-slot placeholder"><strong>TSFC and Isp by flight phase</strong><span>Bar chart comparing kerosene and LH2 TSFC across take-off, climb, cruise, and descent.</span></figure>
+                    <figure class="media-slot placeholder"><strong>Rate of climb vs altitude</strong><span>Climb profiles for both fuel variants from sea level to FL360.</span></figure>
+                    <figure class="media-slot placeholder"><strong>Payload-range diagram</strong><span>Three-segment envelope for kerosene and hydrogen, showing the missing MTOW-limited segment for LH2.</span></figure>
+                    <figure class="media-slot placeholder"><strong>Tornado chart — range sensitivity</strong><span>Normalised range sensitivity to TSFC, thrust, and MTOW variations for both fuel types.</span></figure>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Integration Challenges</h2>
+                <div class="section-copy">
+                    <ul>
+                        <li><strong>Storage volume:</strong> The 145.4 m³ system volume is 6.2× kerosene and far exceeds the A320neo's 26.7 m³ wing capacity. Fuselage-integrated cryogenic pressure vessels are required, reducing cabin length or requiring a stretch for 165-passenger operations.</li>
+                        <li><strong>Centre of gravity:</strong> A rear-fuselage tank creates larger CG excursions during boarding and fuel burn than wing tanks, potentially requiring additional tail authority or active CG management.</li>
+                        <li><strong>Thermal management:</strong> Boil-off during ground operations is operationally negligible (~5 kg over 3 hours). Improving tank gravimetric efficiency from 0.65 to 0.75 recovers approximately 8 passengers of payload capacity.</li>
+                        <li><strong>Certification:</strong> CS-25 has no hydrogen-specific standards. EASA's 2023 Special Condition for LH2 Aircraft introduces dedicated requirements for fuel system design, leak detection, venting, and emergency procedures.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Insight</h2>
+                <div class="section-copy">
+                    <p>Hydrogen propulsion delivers real and substantial aerodynamic and propulsive performance gains on a fuel-mass basis. But the performance advantage is contingent on resolving a fundamentally volumetric problem — storing 94.5 m³ of cryogenic liquid at 20 K in a fuselage not designed for it. The sensitivity analysis makes the engineering priority clear: TSFC is the single most important propulsion performance parameter. A 20% improvement in combustor and thermodynamic cycle efficiency yields 27% additional range; the same investment in raw thrust yields less than 1%.</p>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Next Steps</h2>
+                <div class="section-copy">
+                    <ul>
+                        <li>Extend the model to include structural resizing and aerodynamic optimisation for the lighter hydrogen platform.</li>
+                        <li>Add engine-out climb gradient compliance per CS-25.121 with full yaw and rudder correction forces.</li>
+                        <li>Incorporate a full lifecycle energy balance from hydrogen production to flight.</li>
+                        <li>Explore fuel cell hybrid configurations and intercooled recuperated engine architectures for further TSFC improvement.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <nav class="project-bottom-nav" aria-label="Project links">
+            <a class="button button-secondary" href="index.html#projects">Back to portfolio</a>
+            <a class="button button-primary" href="personalproject-A320.html">A320 Wing Analysis</a>
+        </nav>
+    </main>
+</body>
+</html>
