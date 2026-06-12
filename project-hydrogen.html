@@ -47,6 +47,10 @@
             </aside>
         </section>
 
+        <figure class="media-slot" style="min-height:380px; margin-bottom: 0;">
+            <img src="images/hydrogen performance/title image.jpg" alt="Hydrogen-powered aircraft performance assessment">
+        </figure>
+
         <div class="project-content" id="work">
 
             <section class="project-section-block">
@@ -125,12 +129,76 @@
             </section>
 
             <section class="project-section-block">
-                <h2>Visual Space</h2>
+                <h2>Propulsion Analysis</h2>
                 <div class="media-grid">
-                    <figure class="media-slot placeholder"><strong>TSFC and Isp by flight phase</strong><span>Bar chart comparing kerosene and LH2 TSFC across take-off, climb, cruise, and descent.</span></figure>
-                    <figure class="media-slot placeholder"><strong>Rate of climb vs altitude</strong><span>Climb profiles for both fuel variants from sea level to FL360.</span></figure>
-                    <figure class="media-slot placeholder"><strong>Payload-range diagram</strong><span>Three-segment envelope for kerosene and hydrogen, showing the missing MTOW-limited segment for LH2.</span></figure>
-                    <figure class="media-slot placeholder"><strong>Tornado chart — range sensitivity</strong><span>Normalised range sensitivity to TSFC, thrust, and MTOW variations for both fuel types.</span></figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig12_tsfc_isp.png" alt="TSFC and specific impulse by flight phase for kerosene and hydrogen">
+                        <figcaption>TSFC and specific impulse (Isp) across take-off, climb, cruise, and descent — showing a consistent 2.83× Isp advantage for LH2.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig11_thrust_lapse.png" alt="Thrust lapse profile and thrust-to-weight ratio vs altitude">
+                        <figcaption>Thrust lapse and T/W ratio during climb. Hydrogen's lower TOW gives T/W = 0.357 vs 0.318 for kerosene at the same installed thrust.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig13_fuel_properties.png" alt="Fuel mass and volumetric storage requirements: kerosene vs liquid hydrogen">
+                        <figcaption>Fuel mass and storage volume comparison. LH2 requires 94.5 m³ vs 23.3 m³ for Jet-A — a 6.2× volumetric increase despite 66% lower mass.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig14_fuel_flow.png" alt="Fuel flow rate vs altitude during climb for both fuel variants">
+                        <figcaption>Fuel flow rate during climb. LH2 flow is consistently lower in kg/s throughout the climb profile due to its superior gravimetric energy density.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Mission Performance</h2>
+                <div class="media-grid">
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig1_climb_profile.png" alt="Rate of climb vs altitude for kerosene and hydrogen variants">
+                        <figcaption>Rate of climb vs altitude. Hydrogen achieves ~5,600 ft/min at sea level vs ~4,900 ft/min for kerosene — a 14.3% improvement from lower take-off weight alone.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig2_fuel_comparison.png" alt="Trip fuel mass comparison: kerosene vs liquid hydrogen">
+                        <figcaption>Trip fuel mass comparison. LH2 burns 3,591 kg vs 10,608 kg for Jet-A across the 3,300 km design mission — a 66.1% reduction.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig3_LD_curve.png" alt="Aerodynamic L/D polar at FL360 with cruise operating points">
+                        <figcaption>L/D polar at cruise altitude. Kerosene operates at CL ≈ 0.60, L/D ≈ 16.7; hydrogen at CL ≈ 0.52, L/D ≈ 16.2 — slightly off-optimum due to the unchanged airframe.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig4_payload_range.png" alt="Payload-range diagram for kerosene and liquid hydrogen variants">
+                        <figcaption>Payload-range envelope. The hydrogen curve has no MTOW-limited segment — the aircraft never reaches MTOW even at full fuel and maximum payload.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="project-section-block">
+                <h2>Sensitivity Studies</h2>
+                <div class="media-grid">
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig5_tsfc_range.png" alt="Effect of TSFC variation on cruise range">
+                        <figcaption>TSFC vs cruise range. A ±20% TSFC change yields ±27% range — a strongly nonlinear response driven by the Breguet logarithmic term.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig6_tsfc_fuelburn.png" alt="Effect of TSFC variation on trip fuel burn">
+                        <figcaption>TSFC vs trip fuel burn. Both variants respond proportionally, confirming TSFC as the primary lever for reducing total fuel consumption.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig7_thrust_range.png" alt="Effect of installed thrust variation on cruise range">
+                        <figcaption>Thrust vs cruise range. ±20% thrust produces less than ±1% range change — cruise range is aerodynamically driven, not thrust-driven.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig8_thrust_roc.png" alt="Effect of installed thrust variation on sea-level rate of climb">
+                        <figcaption>Thrust vs sea-level rate of climb. ROC responds near-linearly to thrust — a 20% thrust increase yields ~20% higher climb rate.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig9_mass_range.png" alt="Effect of MTOW variation on cruise range">
+                        <figcaption>MTOW vs cruise range. Kerosene shows a step-change when MTOW drops below the tank-full constraint; hydrogen responds monotonically as it is never MTOW-limited.</figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <img src="images/hydrogen performance/fig10_tornado.png" alt="Tornado chart of normalised range sensitivity to TSFC, thrust, and MTOW">
+                        <figcaption>Tornado chart. TSFC dominates overwhelmingly. Thrust and MTOW effects are minor in comparison — confirming where propulsion development effort should be focused.</figcaption>
+                    </figure>
                 </div>
             </section>
 
